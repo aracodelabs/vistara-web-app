@@ -9,6 +9,7 @@ export const CATEGORIES_SEED = [
       "Tailored home care for luxury villas, modern apartments, and private residences across Qatar.",
     description_ar:
       "عناية منزلية مخصصة للفلل الفاخرة والشقق الحديثة والمساكن الخاصة في جميع أنحاء قطر.",
+    image: "/images/services/villa-cleaning.jpg",
     is_active: true,
   },
   {
@@ -19,6 +20,7 @@ export const CATEGORIES_SEED = [
       "Discreet, reliable hygiene standards for offices, corporate suites, and commercial premises.",
     description_ar:
       "معايير نظافة موثوقة وراقية للمكاتب والأجنحة التنفيذية والمباني التجارية.",
+    image: "/images/services/commercial-cleaning.jpg",
     is_active: true,
   },
   {
@@ -29,6 +31,7 @@ export const CATEGORIES_SEED = [
       "Targeted deep sanitization, upholstery, carpet, mattress, curtain, kitchen, bathroom, and water tank care.",
     description_ar:
       "تعقيم عميق وعناية متخصصة بالمفروشات والسجاد والمراتب والستائر والمطابخ والحمامات وخزانات المياه.",
+    image: "/images/services/deep-cleaning.jpg",
     is_active: true,
   },
 ] as const;
@@ -43,7 +46,7 @@ export const SERVICES_SEED = [
       "Comprehensive interior and courtyard care designed for multi-level villas, majlis areas, marble foyers, and private residences in Doha, Lusail, and Al Rayyan.",
     description_ar:
       "عناية شاملة بالمساحات الداخلية والفناء الخارجي مصممة للفلل متعددة الطوابق والمجالس والمداخل الرخامية في الدوحة ولوسيل والريان.",
-    image: "/images/hero-villa.jpg",
+    image: "/images/services/villa-cleaning.jpg",
     sort_order: 1,
   },
   {
@@ -55,7 +58,7 @@ export const SERVICES_SEED = [
       "Meticulous upkeep for apartments and penthouses in The Pearl-Qatar, West Bay, and Lusail, respecting refined finishes and busy household schedules.",
     description_ar:
       "تنظيف دقيق للشقق والبنتهاوس في اللؤلؤة والخليج الغربي ولوسيل مع مراعاة التشطيبات الراقية ومواعيد الأسرة.",
-    image: "/images/service-apartment.jpg",
+    image: "/images/services/apartment-cleaning.jpg",
     sort_order: 2,
   },
   {
@@ -67,7 +70,7 @@ export const SERVICES_SEED = [
       "Flexible scheduled and on-demand residential cleaning tailored to preserve comfort, freshness, and surface longevity throughout your home.",
     description_ar:
       "خدمات تنظيف سكني مرنة مجدولة أو حسب الطلب مصممة للحفاظ على الراحة والانتعاش وجودة الأسطح في منزلك.",
-    image: "/images/about-team.jpg",
+    image: "/images/services/residential-cleaning.jpg",
     sort_order: 3,
   },
   {
@@ -79,7 +82,7 @@ export const SERVICES_SEED = [
       "Structured facility hygiene for commercial buildings, showrooms, clinics, and hospitality lounges arranged around your operating hours.",
     description_ar:
       "نظافة مؤسسية منظمة للمباني التجارية وصالات العرض والعيادات وصالات الضيافة وفق ساعات عملكم.",
-    image: "/images/service-office.jpg",
+    image: "/images/services/commercial-cleaning.jpg",
     sort_order: 4,
   },
   {
@@ -91,7 +94,7 @@ export const SERVICES_SEED = [
       "Consistent workplace care covering workstations, glass boardrooms, executive suites, pantries, and reception spaces across Doha business districts.",
     description_ar:
       "عناية مستمرة ببيئة العمل تشمل مكاتب الموظفين وقاعات الاجتماعات الزجاجية والأجنحة التنفيذية ومناطق الاستقبال في الدوحة.",
-    image: "/images/service-office.jpg",
+    image: "/images/services/office-cleaning.jpg",
     sort_order: 5,
   },
   {
@@ -103,7 +106,7 @@ export const SERVICES_SEED = [
       "Top-to-bottom intensive cleaning reaching concealed corners, skirting, cabinetry, fixtures, and high-touch surfaces for seasonal refreshes or post-renovation care.",
     description_ar:
       "تنظيف مكثف وشامل من السقف إلى الأرض يصل إلى الزوايا المخفية والنعال والخزائن والتجهيزات والأسطح عالية اللمس.",
-    image: "/images/hero-villa.jpg",
+    image: "/images/services/deep-cleaning.jpg",
     sort_order: 6,
   },
   {
@@ -115,7 +118,7 @@ export const SERVICES_SEED = [
       "Gentle fabric-safe extraction and steam care for luxury sofas, Qatari majlis seating, and upholstered lounges to lift dust, odors, and surface stains.",
     description_ar:
       "تنظيف لطيف وآمن للأقمشة بالبخار والاستخراج للكنب الفاخر والمجالس القطرية لإزالة الغبار والروائح والبقع السطحية.",
-    image: "/images/service-sofa.jpg",
+    image: "/images/services/sofa-cleaning.jpg",
     sort_order: 7,
   },
   {
@@ -127,7 +130,7 @@ export const SERVICES_SEED = [
       "Deep fiber cleaning and gentle conditioning for fitted carpets and fine area rugs, restoring texture and freshness without harsh residue.",
     description_ar:
       "تنظيف عميق لألياف السجاد والموكيت الفاخر يعيد النعومة والانتعاش دون ترك بقايا قاسية.",
-    image: "/images/service-sofa.jpg",
+    image: "/images/services/carpet-cleaning.jpg",
     sort_order: 8,
   },
   {
@@ -139,7 +142,7 @@ export const SERVICES_SEED = [
       "Hygienic deep vacuuming and low-moisture sanitization designed to remove dust mites, allergens, and stale odors from residential mattresses.",
     description_ar:
       "شفط عميق وتعقيم قليل الرطوبة لإزالة عث الغبار ومسببات الحساسية والروائح من مراتب النوم.",
-    image: "/images/service-apartment.jpg",
+    image: "/images/services/mattress-cleaning.jpg",
     sort_order: 9,
   },
   {
@@ -151,7 +154,7 @@ export const SERVICES_SEED = [
       "Careful in-place steaming and dust extraction for sheer drapes, blackout panels, and formal majlis curtains without disrupting delicate pleats.",
     description_ar:
       "تنظيف بالبخار وشفط الغبار للستائر الشفافة والمعتمة وستائر المجالس الرسمية في مكانها دون الإضرار بثنياتها الدقيقة.",
-    image: "/images/service-apartment.jpg",
+    image: "/images/services/curtain-cleaning.jpg",
     sort_order: 10,
   },
   {
@@ -163,7 +166,7 @@ export const SERVICES_SEED = [
       "Thorough draining, sediment removal, interior scrubbing, and hygienic rinsing for residential and commercial overhead and underground water tanks in Qatar.",
     description_ar:
       "تفريغ شامل وإزالة الرواسب وتنظيف الجدران الداخلية وشطف صحي لخزانات المياه العلوية والأرضية السكنية والتجارية في قطر.",
-    image: "/images/about-team.jpg",
+    image: "/images/services/water-tank-cleaning.jpg",
     sort_order: 11,
   },
   {
@@ -175,7 +178,7 @@ export const SERVICES_SEED = [
       "Detailed degreasing and sanitization of marble islands, cabinet exteriors, range hoods, cooktops, sinks, and preparation zones.",
     description_ar:
       "إزالة دقيقة للدهون وتعقيم لجزر الرخام والخزائن والشفاطات والمواقد والأحواض ومناطق تحضير الطعام.",
-    image: "/images/service-kitchen.jpg",
+    image: "/images/services/kitchen-cleaning.jpg",
     sort_order: 12,
   },
   {
@@ -187,7 +190,7 @@ export const SERVICES_SEED = [
       "Hospitality-grade descaling, tile and grout detailing, glass enclosure polishing, and fixture sanitization for spotless, fresh bathrooms.",
     description_ar:
       "إزالة الترسبات الكلسية وتنظيف الفواصل وتلميع الزجاج وتعقيم التجهيزات بمعايير فندقية راقية.",
-    image: "/images/service-kitchen.jpg",
+    image: "/images/services/bathroom-cleaning.jpg",
     sort_order: 13,
   },
   {
@@ -199,7 +202,7 @@ export const SERVICES_SEED = [
       "Complete handover-ready cleaning for empty villas, apartments, and offices so new residents or tenants step into an immaculate space.",
     description_ar:
       "تنظيف شامل جاهز للتسليم للفلل والشقق والمكاتب الفارغة ليبدأ السكان أو المستأجرون في مساحة مثالية النظافة.",
-    image: "/images/hero-villa.jpg",
+    image: "/images/services/move-in-move-out-cleaning.jpg",
     sort_order: 14,
   },
 ] as const;
@@ -214,9 +217,9 @@ export function getFallbackCategories(): ServiceCategory[] {
     name_ar: cat.name_ar,
     description_en: cat.description_en,
     description_ar: cat.description_ar,
-    image: null,
-    image_source: "fallback",
-    image_generation_status: "not_generated",
+    image: cat.image,
+    image_source: "manual",
+    image_generation_status: "manual",
     sort_order: index + 1,
     is_active: cat.is_active,
     created_at: FALLBACK_EPOCH,

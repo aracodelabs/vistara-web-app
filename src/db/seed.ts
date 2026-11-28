@@ -27,6 +27,9 @@ export async function seedDatabase() {
           name_ar: cat.name_ar,
           description_en: cat.description_en,
           description_ar: cat.description_ar,
+          image: cat.image,
+          image_source: "manual",
+          image_generation_status: "manual",
           is_active: cat.is_active,
         })
         .where(eq(serviceCategories.id, existing[0].id));
@@ -34,7 +37,11 @@ export async function seedDatabase() {
     } else {
       const [inserted] = await db
         .insert(serviceCategories)
-        .values(cat)
+        .values({
+          ...cat,
+          image_source: "manual",
+          image_generation_status: "manual",
+        })
         .returning({ id: serviceCategories.id });
       categoryIdBySlug.set(cat.slug, inserted.id);
     }
@@ -59,6 +66,9 @@ export async function seedDatabase() {
           description_en: svc.description_en,
           description_ar: svc.description_ar,
           image: svc.image,
+          image_source: "manual",
+          image_generation_status: "manual",
+          image_generation_error: null,
           sort_order: svc.sort_order,
           is_active: true,
           updated_at: new Date(),
@@ -68,6 +78,8 @@ export async function seedDatabase() {
       await db.insert(services).values({
         ...svc,
         category_id: categoryId,
+        image_source: "manual",
+        image_generation_status: "manual",
         is_active: true,
       });
     }

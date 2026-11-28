@@ -249,6 +249,47 @@ const BUILTIN_IMAGES = [
   { url: "/images/service-sofa.jpg", filename: "service-sofa.jpg" },
   { url: "/images/service-kitchen.jpg", filename: "service-kitchen.jpg" },
   { url: "/images/service-office.jpg", filename: "service-office.jpg" },
+  { url: "/images/services/villa-cleaning.jpg", filename: "villa-cleaning.jpg" },
+  {
+    url: "/images/services/apartment-cleaning.jpg",
+    filename: "apartment-cleaning.jpg",
+  },
+  {
+    url: "/images/services/residential-cleaning.jpg",
+    filename: "residential-cleaning.jpg",
+  },
+  {
+    url: "/images/services/commercial-cleaning.jpg",
+    filename: "commercial-cleaning.jpg",
+  },
+  { url: "/images/services/office-cleaning.jpg", filename: "office-cleaning.jpg" },
+  { url: "/images/services/deep-cleaning.jpg", filename: "deep-cleaning.jpg" },
+  { url: "/images/services/sofa-cleaning.jpg", filename: "sofa-cleaning.jpg" },
+  { url: "/images/services/carpet-cleaning.jpg", filename: "carpet-cleaning.jpg" },
+  {
+    url: "/images/services/mattress-cleaning.jpg",
+    filename: "mattress-cleaning.jpg",
+  },
+  {
+    url: "/images/services/curtain-cleaning.jpg",
+    filename: "curtain-cleaning.jpg",
+  },
+  {
+    url: "/images/services/water-tank-cleaning.jpg",
+    filename: "water-tank-cleaning.jpg",
+  },
+  {
+    url: "/images/services/kitchen-cleaning.jpg",
+    filename: "kitchen-cleaning.jpg",
+  },
+  {
+    url: "/images/services/bathroom-cleaning.jpg",
+    filename: "bathroom-cleaning.jpg",
+  },
+  {
+    url: "/images/services/move-in-move-out-cleaning.jpg",
+    filename: "move-in-move-out-cleaning.jpg",
+  },
   { url: "/images/vistara-logo.png", filename: "vistara-logo.png" },
 ];
 
