@@ -17,7 +17,8 @@ import {
   getServiceBySlug,
 } from "@/lib/services";
 import { SERVICE_DETAIL_CONTENT } from "@/data/services-content";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, toAbsoluteUrl } from "@/lib/seo";
+import { buildFaqSchema, businessId } from "@/lib/structured-data";
 import { routing } from "@/i18n/routing";
 import { Breadcrumbs } from "@/components/sections/Breadcrumbs";
 import { ServiceCard } from "@/components/sections/ServiceCard";
@@ -51,15 +52,18 @@ export async function generateMetadata({
 
   const title = getLocalizedServiceTitle(service, typedLocale);
   const description = getLocalizedServiceDescription(service, typedLocale);
+  const isAr = typedLocale === "ar";
+  const seoTitle = (isAr ? service.seo_title_ar : service.seo_title_en)?.trim();
+  const seoDescription = (
+    isAr ? service.seo_description_ar : service.seo_description_en
+  )?.trim();
 
   return buildPageMetadata({
     locale: typedLocale,
     path: `/services/${service.slug}`,
     title:
-      typedLocale === "ar"
-        ? `${title} في قطر`
-        : `${title} Service in Qatar`,
-    description,
+      seoTitle || (isAr ? `${title} في الدوحة، قطر` : `${title} in Doha, Qatar`),
+    description: seoDescription || description,
     image: service.image,
   });
 }
@@ -131,25 +135,25 @@ export default async function ServiceDetailPage({
     "@context": "https://schema.org",
     "@type": "Service",
     name: title,
+    serviceType: service.title_en,
     description,
-    provider: {
-      "@type": "LocalBusiness",
-      name:
-        typedLocale === "ar"
-          ? SITE_CONFIG.brandFullName.ar
-          : SITE_CONFIG.brandFullName.en,
-      url: `${SITE_CONFIG.siteUrl}/${typedLocale}`,
-    },
-    areaServed: SITE_CONFIG.serviceAreas.map((a) => ({
-      "@type": "City",
-      name: typedLocale === "ar" ? a.ar : a.en,
-    })),
+    ...(service.image ? { image: toAbsoluteUrl(service.image) } : {}),
+    provider: { "@id": businessId(typedLocale) },
+    areaServed: [
+      { "@type": "Country", name: typedLocale === "ar" ? "قطر" : "Qatar" },
+      ...SITE_CONFIG.serviceAreas.map((a) => ({
+        "@type": "City",
+        name: typedLocale === "ar" ? a.ar : a.en,
+      })),
+    ],
     url: `${SITE_CONFIG.siteUrl}/${typedLocale}/services/${service.slug}`,
   };
+  const faqJsonLd = buildFaqSchema(combinedFaqs);
 
   return (
     <>
       <JsonLd data={serviceJsonLd} />
+      <JsonLd data={faqJsonLd} />
 
       {/* Header Banner */}
       <section className="bg-[#F7F8F4] py-12 sm:py-16">

@@ -41,6 +41,8 @@ export async function generateMetadata({
   return buildPageMetadata({
     locale: typedLocale,
     path: "/",
+    pageKey: "home",
+    absoluteTitle: true,
     title: t("defaultTitle"),
     description: t("defaultDescription"),
   });

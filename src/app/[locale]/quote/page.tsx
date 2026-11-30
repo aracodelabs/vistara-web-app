@@ -21,6 +21,7 @@ export async function generateMetadata({
   return buildPageMetadata({
     locale: typedLocale,
     path: "/quote",
+    pageKey: "quote",
     title: t("pageTitle"),
     description: t("pageDescription"),
   });

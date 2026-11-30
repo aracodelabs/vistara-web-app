@@ -2,16 +2,17 @@ import React from "react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
-import {
-  SITE_CONFIG,
-  buildGeneralWhatsAppMessage,
-  buildWhatsAppUrl,
-} from "@/config/site";
+import { buildGeneralWhatsAppMessage, buildWhatsAppUrl } from "@/config/site";
 import { getActiveServices } from "@/lib/services";
 import { buildPageMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/sections/Breadcrumbs";
 import { QuoteForm } from "@/components/forms/QuoteForm";
 import { WhatsAppIcon } from "@/components/whatsapp/WhatsAppIcon";
+import {
+  getPublicSiteSettings,
+  isPlaceholderValue,
+  toTelHref,
+} from "@/lib/site-settings";
 
 export async function generateMetadata({
   params,
@@ -25,6 +26,7 @@ export async function generateMetadata({
   return buildPageMetadata({
     locale: typedLocale,
     path: "/contact",
+    pageKey: "contact",
     title: t("pageTitle"),
     description: t("pageDescription"),
   });
@@ -39,15 +41,22 @@ export default async function ContactPage({
   const typedLocale = locale === "ar" ? "ar" : "en";
   setRequestLocale(typedLocale);
 
-  const [contactT, bcT, activeServices] = await Promise.all([
+  const [contactT, bcT, activeServices, settings] = await Promise.all([
     getTranslations("contact"),
     getTranslations("breadcrumbs"),
     getActiveServices(),
+    getPublicSiteSettings(),
   ]);
 
   const whatsappHref = buildWhatsAppUrl(
-    buildGeneralWhatsAppMessage(typedLocale)
+    buildGeneralWhatsAppMessage(typedLocale),
+    settings.whatsappNumber
   );
+  const telHref = isPlaceholderValue(settings.phone)
+    ? null
+    : toTelHref(settings.phone);
+  const emailIsReal = !isPlaceholderValue(settings.email);
+  const mapEmbedUrl = process.env.NEXT_PUBLIC_GOOGLE_MAPS_EMBED_URL?.trim();
   const serviceOptions = activeServices.map((s) => ({
     slug: s.slug,
     title_en: s.title_en,
@@ -109,7 +118,13 @@ export default async function ContactPage({
                       {contactT("phoneLabel")}
                     </dt>
                     <dd dir="ltr" className="text-[#1B1F1C]/80">
-                      {SITE_CONFIG.contactPlaceholders.displayPhone}
+                      {telHref ? (
+                        <a href={telHref} className="hover:text-[#014421]">
+                          {settings.phone}
+                        </a>
+                      ) : (
+                        settings.phone
+                      )}
                     </dd>
                   </div>
                 </div>
@@ -121,7 +136,16 @@ export default async function ContactPage({
                       {contactT("emailLabel")}
                     </dt>
                     <dd className="text-[#1B1F1C]/80">
-                      {SITE_CONFIG.contactPlaceholders.email}
+                      {emailIsReal ? (
+                        <a
+                          href={`mailto:${settings.email}`}
+                          className="hover:text-[#014421]"
+                        >
+                          {settings.email}
+                        </a>
+                      ) : (
+                        settings.email
+                      )}
                     </dd>
                   </div>
                 </div>
@@ -134,8 +158,8 @@ export default async function ContactPage({
                     </dt>
                     <dd className="text-[#1B1F1C]/80">
                       {typedLocale === "ar"
-                        ? SITE_CONFIG.contactPlaceholders.address.ar
-                        : SITE_CONFIG.contactPlaceholders.address.en}
+                        ? settings.address.ar
+                        : settings.address.en}
                     </dd>
                   </div>
                 </div>
@@ -148,8 +172,8 @@ export default async function ContactPage({
                     </dt>
                     <dd className="text-[#1B1F1C]/80">
                       {typedLocale === "ar"
-                        ? SITE_CONFIG.contactPlaceholders.businessHours.ar
-                        : SITE_CONFIG.contactPlaceholders.businessHours.en}
+                        ? settings.businessHours.ar
+                        : settings.businessHours.en}
                     </dd>
                   </div>
                 </div>
@@ -160,7 +184,7 @@ export default async function ContactPage({
                   {contactT("areasLabel")}
                 </p>
                 <div className="mt-2.5 flex flex-wrap gap-2">
-                  {SITE_CONFIG.serviceAreas.map((area) => (
+                  {settings.serviceAreas.map((area) => (
                     <span
                       key={area.slug}
                       className="rounded-full bg-[#E8F0E8] px-3 py-1 text-xs font-semibold text-[#013220]"
@@ -177,6 +201,23 @@ export default async function ContactPage({
           <div className="lg:col-span-7">
             <QuoteForm services={serviceOptions} />
           </div>
+
+          {mapEmbedUrl && (
+            <div className="overflow-hidden rounded-3xl border border-[#013220]/10 shadow-sm lg:col-span-12">
+              <iframe
+                src={mapEmbedUrl}
+                title={
+                  typedLocale === "ar"
+                    ? "موقع فيستارا على خريطة جوجل"
+                    : "Vistara location on Google Maps"
+                }
+                className="h-80 w-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
+          )}
         </div>
       </div>
     </section>

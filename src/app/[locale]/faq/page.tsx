@@ -5,6 +5,8 @@ import { buildPageMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/sections/Breadcrumbs";
 import { FaqAccordion, type FaqItem } from "@/components/sections/FaqAccordion";
 import { CtaBanner } from "@/components/sections/CtaBanner";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildFaqSchema } from "@/lib/structured-data";
 
 export async function generateMetadata({
   params,
@@ -18,6 +20,7 @@ export async function generateMetadata({
   return buildPageMetadata({
     locale: typedLocale,
     path: "/faq",
+    pageKey: "faq",
     title: t("pageTitle"),
     description: t("pageDescription"),
   });
@@ -41,6 +44,7 @@ export default async function FaqPage({
 
   return (
     <>
+      <JsonLd data={buildFaqSchema(items)} />
       <section className="bg-[#F7F8F4] py-12 sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs

@@ -19,9 +19,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   let serviceSlugs: string[] = [];
+  const serviceUpdatedAt = new Map<string, Date>();
   try {
     const active = await getActiveServices();
     serviceSlugs = active.map((s) => `/services/${s.slug}`);
+    for (const s of active) {
+      if (s.updated_at) {
+        serviceUpdatedAt.set(`/services/${s.slug}`, new Date(s.updated_at));
+      }
+    }
   } catch {
     serviceSlugs = [];
   }
@@ -35,7 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const locale of routing.locales) {
       entries.push({
         url: `${SITE_CONFIG.siteUrl}/${locale}${path}`,
-        lastModified: now,
+        lastModified: serviceUpdatedAt.get(path) ?? now,
         changeFrequency: path === "" ? "weekly" : "monthly",
         priority: path === "" ? 1.0 : path.startsWith("/services/") ? 0.85 : 0.7,
         alternates: {
