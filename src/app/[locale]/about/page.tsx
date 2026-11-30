@@ -20,6 +20,7 @@ export async function generateMetadata({
   return buildPageMetadata({
     locale: typedLocale,
     path: "/about",
+    pageKey: "about",
     title: t("pageTitle"),
     description: t("pageDescription"),
     image: "/images/about-team.jpg",

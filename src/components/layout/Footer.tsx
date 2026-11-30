@@ -10,6 +10,11 @@ import {
 } from "@/config/site";
 import { WhatsAppIcon } from "@/components/whatsapp/WhatsAppIcon";
 import {
+  getPublicSiteSettings,
+  isPlaceholderValue,
+  toTelHref,
+} from "@/lib/site-settings";
+import {
   DEFAULT_NAVIGATION_VISIBILITY,
   type NavigationVisibility,
 } from "@/lib/navigation-visibility";
@@ -27,7 +32,17 @@ export async function Footer({
     locale === "ar"
       ? SITE_CONFIG.brandFullName.ar
       : SITE_CONFIG.brandFullName.en;
-  const whatsappHref = buildWhatsAppUrl(buildGeneralWhatsAppMessage(locale));
+  const settings = await getPublicSiteSettings();
+  const telHref = isPlaceholderValue(settings.phone)
+    ? null
+    : toTelHref(settings.phone);
+  const emailIsReal = !isPlaceholderValue(settings.email);
+  const showPlaceholderTag =
+    isPlaceholderValue(settings.phone) || isPlaceholderValue(settings.email);
+  const whatsappHref = buildWhatsAppUrl(
+    buildGeneralWhatsAppMessage(locale),
+    settings.whatsappNumber
+  );
   const year = new Date().getFullYear();
 
   const popularServices = [
@@ -75,7 +90,7 @@ export async function Footer({
                 <span>{navT("whatsapp")}</span>
               </a>
               <a
-                href={SITE_CONFIG.socialLinks.instagram}
+                href={settings.socialLinks.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex h-10 items-center rounded-full border border-white/20 px-3.5 text-xs font-medium text-[#E8F0E8] transition-colors hover:bg-white/10"
@@ -83,7 +98,7 @@ export async function Footer({
                 Instagram
               </a>
               <a
-                href={SITE_CONFIG.socialLinks.linkedin}
+                href={settings.socialLinks.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex h-10 items-center rounded-full border border-white/20 px-3.5 text-xs font-medium text-[#E8F0E8] transition-colors hover:bg-white/10"
@@ -194,34 +209,51 @@ export async function Footer({
             <ul className="space-y-3 text-sm text-[#E8F0E8]/85">
               <li className="flex items-start gap-2.5">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#E8F0E8]" />
-                <span dir="ltr">
-                  {SITE_CONFIG.contactPlaceholders.displayPhone}
-                </span>
+                {telHref ? (
+                  <a
+                    href={telHref}
+                    dir="ltr"
+                    className="transition-colors hover:text-white"
+                  >
+                    {settings.phone}
+                  </a>
+                ) : (
+                  <span dir="ltr">{settings.phone}</span>
+                )}
               </li>
               <li className="flex items-start gap-2.5">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#E8F0E8]" />
-                <span>{SITE_CONFIG.contactPlaceholders.email}</span>
+                {emailIsReal ? (
+                  <a
+                    href={`mailto:${settings.email}`}
+                    className="transition-colors hover:text-white"
+                  >
+                    {settings.email}
+                  </a>
+                ) : (
+                  <span>{settings.email}</span>
+                )}
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#E8F0E8]" />
                 <span>
-                  {locale === "ar"
-                    ? SITE_CONFIG.contactPlaceholders.address.ar
-                    : SITE_CONFIG.contactPlaceholders.address.en}
+                  {locale === "ar" ? settings.address.ar : settings.address.en}
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#E8F0E8]" />
                 <span>
                   {locale === "ar"
-                    ? SITE_CONFIG.contactPlaceholders.businessHours.ar
-                    : SITE_CONFIG.contactPlaceholders.businessHours.en}
+                    ? settings.businessHours.ar
+                    : settings.businessHours.en}
                 </span>
               </li>
             </ul>
-            <p className="pt-1 text-xs text-[#E8F0E8]/65">
-              {t("placeholderTag")}
-            </p>
+            {showPlaceholderTag && (
+              <p className="pt-1 text-xs text-[#E8F0E8]/65">
+                {t("placeholderTag")}
+              </p>
+            )}
           </div>
         </div>
 

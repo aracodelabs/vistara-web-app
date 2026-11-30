@@ -11,7 +11,11 @@ import {
 import { routing } from "@/i18n/routing";
 import { SITE_CONFIG } from "@/config/site";
 import { getActiveServices } from "@/lib/services";
-import { getNavigationVisibility } from "@/lib/site-settings";
+import {
+  getNavigationVisibility,
+  getPublicSiteSettings,
+} from "@/lib/site-settings";
+import { buildLocalBusinessSchema } from "@/lib/structured-data";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/whatsapp/FloatingWhatsApp";
@@ -76,42 +80,21 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale);
 
-  const [messages, activeServices, navVisibility] = await Promise.all([
-    getMessages(),
-    getActiveServices(),
-    getNavigationVisibility(),
-  ]);
+  const [messages, activeServices, navVisibility, siteSettings] =
+    await Promise.all([
+      getMessages(),
+      getActiveServices(),
+      getNavigationVisibility(),
+      getPublicSiteSettings(),
+    ]);
 
   const isAr = locale === "ar";
   const dir = isAr ? "rtl" : "ltr";
 
-  const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: isAr ? SITE_CONFIG.brandFullName.ar : SITE_CONFIG.brandFullName.en,
-    url: `${SITE_CONFIG.siteUrl}/${locale}`,
-    logo: `${SITE_CONFIG.siteUrl}/images/vistara-logo.png`,
-    areaServed: SITE_CONFIG.serviceAreas.map((a) => ({
-      "@type": "City",
-      name: isAr ? a.ar : a.en,
-    })),
-    sameAs: Object.values(SITE_CONFIG.socialLinks),
-  };
-
-  const localBusinessSchema = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: isAr ? SITE_CONFIG.brandFullName.ar : SITE_CONFIG.brandFullName.en,
-    url: `${SITE_CONFIG.siteUrl}/${locale}`,
-    image: `${SITE_CONFIG.siteUrl}/images/hero-villa.jpg`,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Doha",
-      addressCountry: "QA",
-    },
-    areaServed: SITE_CONFIG.serviceAreas.map((a) => (isAr ? a.ar : a.en)),
-    availableLanguage: ["English", "Arabic"],
-  };
+  const localBusinessSchema = buildLocalBusinessSchema(
+    siteSettings,
+    isAr ? "ar" : "en"
+  );
 
   const navServices = activeServices.map((s) => ({
     slug: s.slug,
@@ -127,7 +110,6 @@ export default async function LocaleLayout({
       className={`${plusJakarta.variable} ${cormorant.variable} ${cairo.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-white text-[#1B1F1C]">
-        <JsonLd data={organizationSchema} />
         <JsonLd data={localBusinessSchema} />
         <NextIntlClientProvider messages={messages}>
           <a

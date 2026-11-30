@@ -41,6 +41,17 @@ export const SITE_CONFIG = {
     linkedin: "https://linkedin.com/company/vistara-placeholder",
   },
   googleReviewUrl: (process.env.NEXT_PUBLIC_GOOGLE_REVIEW_URL || "").trim(),
+  /**
+   * Extra LocalBusiness schema data for Google. Fill these in once the client
+   * confirms them; empty values are simply omitted from the JSON-LD.
+   * geo: the office map pin (must match the Google Business Profile).
+   * openingHours: days use schema.org names, e.g. "Saturday"; times are 24h "HH:MM".
+   */
+  businessSchema: {
+    geo: null as { latitude: number; longitude: number } | null,
+    openingHours: [] as Array<{ days: string[]; opens: string; closes: string }>,
+    priceRange: "$$" as string,
+  },
   serviceAreas: [
     { slug: "doha", en: "Doha", ar: "الدوحة" },
     { slug: "lusail", en: "Lusail", ar: "لوسيل" },
@@ -51,9 +62,10 @@ export const SITE_CONFIG = {
   ],
 } as const;
 
-export function buildWhatsAppUrl(message: string): string {
-  const number = SITE_CONFIG.whatsappNumber || "97400000000";
-  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+export function buildWhatsAppUrl(message: string, number?: string): string {
+  const digits =
+    number?.replace(/\D/g, "") || SITE_CONFIG.whatsappNumber || "97400000000";
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 
 export function buildServiceWhatsAppMessage(
