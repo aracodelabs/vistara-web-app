@@ -258,7 +258,21 @@ export async function Footer({
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-8 text-xs text-[#E8F0E8]/75 sm:flex-row sm:items-center">
-          <p>{t("copyright", { year })}</p>
+          <div className="space-y-1.5">
+            <p>{t("copyright", { year })}</p>
+            <p>
+              {locale === "ar" ? "تصميم وتطوير " : "Designed & Developed by "}
+              <a
+                href="https://aracodelabs.com"
+                target="_blank"
+                rel="noopener"
+                dir="ltr"
+                className="font-semibold text-[#E8F0E8] underline-offset-4 transition-colors hover:text-white hover:underline"
+              >
+                ARA Code Labs
+              </a>
+            </p>
+          </div>
           <div className="flex flex-wrap items-center gap-5">
             <Link
               href="/privacy-policy"
